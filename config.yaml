@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2025 2025 Love Cat
+#
+# SPDX-License-Identifier: Apache-2.0
+
+cloudreve:
+  base_url: https://pan.example.com
+  verify_ssl: true
+
+
+server:
+  host: 0.0.0.0
+  port: 5001
+
+
+cache:
+  base_dir: "/var/tmp/mcp-cache"
+  ttl_seconds: 3600            # 1 小时过期清理
+  max_bytes_per_user: 0        # 0 表示不限制
+
+  public_download:
+    enabled: true
+    token_secret: "please-change-me"
+    expire_seconds: 600        # 签名地址 10 分钟有效
+
+paths:
+  download_root: /data/download
